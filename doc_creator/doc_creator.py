@@ -32,13 +32,13 @@ def main():
     readme = get_readme_header()
     readme += readme_api
 
-    with open('auto_readme.rst', 'w') as f:
+    with open('auto_readme.rst', 'w', encoding='utf-8') as f:
         f.writelines(readme)
     return
 
 
 def get_readme_header():
-    with open('readme_header.rst') as f:
+    with open('readme_header.rst', encoding='utf-8') as f:
         result = f.read()
     return result
 
@@ -118,7 +118,6 @@ def get_class_instance_attributes_doc(class_object):
     attributes_text = class_object.__doc__.partition(":InstanceAttributes:")[2].partition(":EndInstanceAttributes:")[0]
     attributes_text = list(inspect.cleandoc(attributes_text).split("\n"))  # list(attributes_text.split("\n"))
 
-    print(attributes_text)
     for attribute in inspect.getmembers(class_instance, lambda a: not (inspect.isroutine(a))):
         if attribute[0].startswith("_"):  # Consider anything that starts with _ private and don't document it.
             continue

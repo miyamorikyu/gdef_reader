@@ -3,7 +3,7 @@ from setuptools import setup
 
 # The directory containing this file
 root_path = pathlib.Path(__file__).parent
-long_description = (root_path / "README.rst").read_text()
+long_description = (root_path / "README.rst").read_text(encoding="utf-8")
 
 setup(
     name='GDEFReader',
